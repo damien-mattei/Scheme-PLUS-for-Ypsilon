@@ -1,0 +1,7 @@
+#!/bin/bash
+# The parser of Scheme+ for Ypsilon (SRFI 110) :
+#   sweet-infix2prefix4ypsilon [--verbose] program+.scm > program.sps
+# The compiled libraries of the parsers are in the directory compiled/parsers (made by make)
+D=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+unset YPSILON_SITELIB YPSILON_LOADPATH
+YPSILON_ACC=$D/compiled/parsers exec "$D/ypsilon+" "$D/sweet-infix2prefix4ypsilon.sps" "$@" < /dev/null

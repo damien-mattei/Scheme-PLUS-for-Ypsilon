@@ -1,0 +1,8 @@
+#!/bin/bash
+# Runs a program converted by Scheme+ for Ypsilon : ypsilon+ program.sps [arguments]
+# ypsilon is the one of the last make (.ypsilon) , or the one of $YPSILON ; YPSILON_SITELIB : other directories of libraries , separated by :
+# The compiled libraries are kept in the directory compiled/programs of Scheme+ (made by make) , or in the one of YPSILON_ACC
+D=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+Y=${YPSILON:-$(cat "$D/.ypsilon" 2>/dev/null)}
+[ $# = 0 ] && { echo "usage : ypsilon+ program.sps [arguments]" >&2; exit 2; }
+exec "${Y:-ypsilon}" --r7rs --top-level-program --acc="${YPSILON_ACC:-$D/compiled/programs}" --sitelib="$D" "$@"
